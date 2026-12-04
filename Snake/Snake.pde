@@ -37,6 +37,7 @@ void draw() {
 
   message.serialMessage();
   background(226);
+  fill(fillColor(message.button));
   dragSegment(0, message.x, message.y);
   println("drawing position: " + message.x + ", " + message.y);
   for(int i=0; i<x.length-1; i++) {
@@ -59,4 +60,13 @@ void segment(float x, float y, float a) {
   rotate(a);
   line(0, 0, segLength, 0);
   popMatrix();
+}
+
+color fillColor(boolean isFilled) {
+
+  if (isFilled == true) {
+    return color(100,185, 104);
+  } else {
+    return color(234, 180, 180);
+  }
 }

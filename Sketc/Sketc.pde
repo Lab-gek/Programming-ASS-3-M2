@@ -4,7 +4,6 @@ Message message;
 
 
 
-
 void setup() {
     size(2052/2, 2630/4);
     font = loadFont("ComicSansMS-48.vlw");
