@@ -1,6 +1,7 @@
 int Pin8 = 8;
 int Xmeter = A0;
 int Ymeter = A5;
+
 void setup() {
   Serial.begin(9600);
   pinMode(Pin8, INPUT);
