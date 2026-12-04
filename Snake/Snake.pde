@@ -9,7 +9,7 @@
  //Serial
  import processing.serial.*;
  Serial myPort;
-
+ Message message;
  //snake
 float[] x = new float[20];
 float[] y = new float[20];
@@ -18,19 +18,27 @@ float startX, startY;
 
  
 void setup() {
-  size(200, 200);
+  size(600, 600);
   smooth(); 
   strokeWeight(5);
   stroke(0, 100);
   x[0] = width/2;
   y[0] = height/2;
   myPort = new Serial(this, Serial.list()[0], 9600);
+  String[] ports = Serial.list();
+  printArray(ports);
+  message = new Message();
+  message.serialMessage();
+  println("Done setup");
 }
 
  
 void draw() {
+
+  message.serialMessage();
   background(226);
-  dragSegment(0, xPos(), yPos());
+  dragSegment(0, message.x, message.y);
+  println("drawing position: " + message.x + ", " + message.y);
   for(int i=0; i<x.length-1; i++) {
     dragSegment(i+1, x[i], y[i]);
   }
@@ -51,13 +59,4 @@ void segment(float x, float y, float a) {
   rotate(a);
   line(0, 0, segLength, 0);
   popMatrix();
-}
-//location to move to
-float xPos() {
-  float mod = 0.1; // potentiometer 0.1-1
-  return map(constrain(mod, 0.1, 1), 0.1, 1, 0, width);
-}
-float yPos() {
-  float mod = 0.5; // potentiometer 0.1-1
-  return map(constrain(mod, 0.1, 1), 0.1, 1, 0, height);
 }
