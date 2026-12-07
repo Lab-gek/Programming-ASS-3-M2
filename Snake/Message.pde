@@ -16,8 +16,10 @@ class Message{
                     //convert the number to an position
                     x= map(x, 0, 1023, 0, width);
                     y= map(y, 0, 1023, 0, height);
+                    print(button);
                     print(x);
                     println(x);
+
                 }
             }
         }

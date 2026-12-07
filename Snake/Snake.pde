@@ -37,7 +37,6 @@ void draw() {
 
   message.serialMessage();
   background(226);
-  fill(fillColor(message.button));
   dragSegment(0, message.x, message.y);
   println("drawing position: " + message.x + ", " + message.y);
   for(int i=0; i<x.length-1; i++) {
@@ -46,17 +45,20 @@ void draw() {
 }
  
 void dragSegment(int i, float xin, float yin) {
+
   float dx = xin - x[i];
   float dy = yin - y[i];
   float angle = atan2(dy, dx);  
   x[i] = xin - cos(angle) * segLength;
   y[i] = yin - sin(angle) * segLength;
+
   segment(x[i], y[i], angle);
 }
  
 void segment(float x, float y, float a) {
   pushMatrix();
   translate(x, y);
+  stroke(fillColor(message.button));
   rotate(a);
   line(0, 0, segLength, 0);
   popMatrix();
