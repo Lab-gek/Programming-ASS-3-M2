@@ -5,6 +5,9 @@
  * A segmented line follows the mouse. The relative angle from
  * each segment to the next is calculated with atan2() and the
  * position of the next is calculated with sin() and cos().
+
+ And Modified to follow the position of a potentiometer and a button By
+ Thijmen en Xueting 
  */
  //Serial
  import processing.serial.*;
@@ -37,7 +40,9 @@ void draw() {
 
   message.serialMessage();
   background(226);
+//Takes the currenct X and Y from the potentiometer  
   dragSegment(0, message.x, message.y);
+  
   println("drawing position: " + message.x + ", " + message.y);
   for(int i=0; i<x.length-1; i++) {
     dragSegment(i+1, x[i], y[i]);
@@ -65,7 +70,6 @@ void segment(float x, float y, float a) {
 }
 
 color fillColor(boolean isFilled) {
-
   if (isFilled == true) {
     return color(100,185, 104);
   } else {

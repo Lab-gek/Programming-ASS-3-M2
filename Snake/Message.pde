@@ -2,6 +2,9 @@ class Message{
     boolean button;
     float x;
     float y;
+    //Serial processing Comes in with the following format;
+    // button(0/1) x(0-1023) y(0-1023)
+    //read until the last line, and split that message on a space 
     void serialMessage(){
         print("Serial message: ");
         while (myPort.available() > 0) {
@@ -16,6 +19,7 @@ class Message{
                     //convert the number to an position
                     x= map(x, 0, 1023, 0, width);
                     y= map(y, 0, 1023, 0, height);
+                    //print for debugging 
                     print(button);
                     print(x);
                     println(x);
