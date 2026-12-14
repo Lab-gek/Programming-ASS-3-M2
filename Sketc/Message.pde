@@ -1,5 +1,6 @@
 class Message {
-Letter letter;
+LetterUp letterUp;
+LetterDown letterDown;
   String[] message = loadStrings("text.txt");
   String[] cardMessage = {};
   //Vars for position
@@ -22,13 +23,13 @@ Letter letter;
       x = append(x, i * 50);
       y= append(y, 0);
       if(int(random(1)) == 0){
-        new LetterUp().letter(str(content.charAt(i)), i);
+        letterUp = new LetterUp();
+        letterUp.letter(str(content.charAt(i)), i);
       }
       else{
-        new LetterDown().letter(str(content.charAt(i)), i);
+        letterDown = new LetterDown();
+        letterDown.letter(str(content.charAt(i)), i);
       }
-      new LetterUp().letter(str(content.charAt(i)), i);
-
     }
     orgX = x.clone();
     orgY = y.clone();
@@ -76,21 +77,5 @@ Letter letter;
   }
   
 
-void updatePosition(){
-  float noisescale = 0.1;
-  float xline = cardMessage.length * fontSize/ cardMessage.length;
-  float xlineOffset = 10;
-    if (falling) {
-      for (int i = 0; i < cardMessage.length; i++) {
-        float change = (noise(i * 0.2, frameCount * 5.01) - 0.5) * 9;
-        x[i] = constrain(x[i] + change, i*xline - xlineOffset, i*xline + xlineOffset);
-        if (y[i] < height+fontSize) {
-          y[i] = y[i] + noise(x[i] * noisescale, y[i] * noisescale) *5;
-        }
-        else{
-          y[i] = -fontSize;
-        }        
-      }
-    }
-}
+
 }
