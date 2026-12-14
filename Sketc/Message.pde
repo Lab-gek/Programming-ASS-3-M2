@@ -1,5 +1,5 @@
 class Message {
-
+Letter letter;
   String[] message = loadStrings("text.txt");
   String[] cardMessage = {};
   //Vars for position
@@ -21,6 +21,14 @@ class Message {
       cardMessage = append(cardMessage, str(content.charAt(i)));
       x = append(x, i * 50);
       y= append(y, 0);
+      if(int(random(1)) == 0){
+        new LetterUp().letter(str(content.charAt(i)), i);
+      }
+      else{
+        new LetterDown().letter(str(content.charAt(i)), i);
+      }
+      new LetterUp().letter(str(content.charAt(i)), i);
+
     }
     orgX = x.clone();
     orgY = y.clone();
@@ -84,9 +92,5 @@ void updatePosition(){
         }        
       }
     }
-    
-
-
-
 }
 }
